@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "HIGHHX Vault",
+  "version": "1.0.0",
+  "description": "Fill a sign-in form or save a login with explicit local Vault approval.",
+  "permissions": ["activeTab", "scripting", "nativeMessaging"],
+  "minimum_chrome_version": "106",
+  "background": {"service_worker":"worker.js"},
+  "action": {"default_popup": "popup.html"},
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"}
+}

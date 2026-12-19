@@ -1,0 +1,58 @@
+[project]
+name = "highhxapp"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+git-credential-highhx = "highhxapp.vault_git:main"
+highhxapp = "highhxapp.runtime:main"
+highhx-media = "highhxapp.media:main"
+highhx-vault = "highhxapp.secure_vault:cli"
+highhx-rooms = "highhxapp.room_host:main"
+highhx-workspace = "highhxapp.workspace_cli:main"
+
+[project.optional-dependencies]
+touchid = ["pyobjc-framework-Security>=10; sys_platform == 'darwin'", "pyobjc-framework-LocalAuthentication>=10; sys_platform == 'darwin'"]
+mcp = ["mcp>=1.12,<2"]
+identity = ["webauthn==3.0.1", "authlib==1.9.12", "requests>=2.32,<3"]
+conferencing = ["livekit-api==2.0.1"]
+media = ["Pillow>=11.3", "pypdf>=5"]
+heic = ["pillow-heif>=0.20"]
+vault = ["cryptography>=44,<53", "fido2>=2.0,<3"]
+transcode = ["imageio-ffmpeg>=0.6"]
+dev = ["mypy==1.16.1", "pytest==8.4.1", "ruff==0.11.13"]
+browser-test = ["playwright"]
+markdown = ["PyYAML>=6,<7"]
+encrypted-sync = ["cryptography>=44,<53"]
+collaboration = ["pycrdt>=0.12,<1"]
+notebooks = ["jupyter_client>=8,<9", "ipykernel>=6,<8"]
+databases = ["psycopg[binary]>=3.2,<4", "mysql-connector-python>=9.2,<10"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+include = ["app.py", "highhxapp/resources.py", "highhxapp/search.py", "tests/*.py", "benchmarks/*.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["highhxapp/resources.py", "highhxapp/search.py"]
+follow_imports = "silent"
+check_untyped_defs = true
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["highhxapp"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+highhxapp = ["frontend/*", "frontend/vendor/*", "native/*", "resources/*"]

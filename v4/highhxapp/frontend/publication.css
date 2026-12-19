@@ -1,0 +1,4 @@
+:root{color-scheme:light dark}
+body{margin:3rem auto;padding:0 1.2rem;max-width:44rem;font:1.1rem/1.65 system-ui;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.25}pre{white-space:pre-wrap}table{display:block;overflow:auto}
+td,th,blockquote,pre{padding:.5rem;border:1px solid #8888}blockquote{border-left:4px solid #8072de}

@@ -1,0 +1,29 @@
+services:
+  rooms:
+    build:
+      context: ..
+      dockerfile: services/rooms.Dockerfile
+    restart: unless-stopped
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    pids_limit: 256
+    mem_limit: 2g
+    cpus: 2
+    tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=256m,mode=1777"]
+    environment:
+      HIGHHX_COLLAB_URL: ${HIGHHX_COLLAB_URL:?Set the public HTTPS origin}
+      HIGHHX_COLLAB_BIND: 0.0.0.0:8443
+      HIGHHX_COLLAB_CERT: /tls/fullchain.pem
+      HIGHHX_COLLAB_KEY: /tls/privkey.pem
+    env_file:
+      - path: ./rooms.env
+        required: false
+    ports:
+      - "${HIGHHX_ROOM_PORT:-8443}:8443"
+    volumes:
+      - rooms-data:/data
+      - ${HIGHHX_TLS_DIR:?Select the TLS certificate directory}:/tls:ro
+    stop_grace_period: 30s
+volumes:
+  rooms-data:

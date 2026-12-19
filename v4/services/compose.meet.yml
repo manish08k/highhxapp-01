@@ -1,0 +1,14 @@
+# Linux host networking. Bind signaling to loopback behind a TLS reverse proxy.
+# Supply the exact verified LiveKit image digest for your installation.
+services:
+  sfu:
+    image: ${HIGHHX_LIVEKIT_IMAGE:?Specify a pinned LiveKit server image}
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      LIVEKIT_KEYS: "${HIGHHX_LIVEKIT_KEY:?Set an API key}: ${HIGHHX_LIVEKIT_SECRET:?Set the signing secret}"
+    command: ["--config", "/etc/livekit.yaml"]
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    security_opt:
+      - no-new-privileges:true

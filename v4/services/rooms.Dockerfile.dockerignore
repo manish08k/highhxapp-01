@@ -1,0 +1,7 @@
+**
+!pyproject.toml
+!highhxapp/
+!highhxapp/**
+**/__pycache__
+**/*.pyc
+**/.DS_Store

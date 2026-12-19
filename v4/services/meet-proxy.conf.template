@@ -1,0 +1,35 @@
+# Place this template in /etc/nginx/templates on the official nginx image.
+# Use private signaling endpoints reachable only by trusted reverse proxies.
+map $http_upgrade $meeting_connection {
+    default upgrade;
+    '' close;
+}
+upstream highhx_meeting {
+    least_conn;
+    server ${HIGHHX_SIGNAL_PRIMARY} max_fails=2 fail_timeout=10s;
+    server ${HIGHHX_SIGNAL_SECONDARY} max_fails=2 fail_timeout=10s;
+    keepalive 32;
+}
+server {
+    listen 443 ssl;
+    server_name ${HIGHHX_SIGNAL_HOST};
+    ssl_certificate /etc/meet-tls/fullchain.pem;
+    ssl_certificate_key /etc/meet-tls/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    access_log off;
+    error_log /dev/null crit;
+    location / {
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $meeting_connection;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_buffering off;
+        proxy_connect_timeout 4s;
+        proxy_read_timeout 1h;
+        proxy_send_timeout 1h;
+        proxy_next_upstream error timeout http_502 http_503 http_504;
+        proxy_pass http://highhx_meeting;
+    }
+}

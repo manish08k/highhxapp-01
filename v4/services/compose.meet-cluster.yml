@@ -1,0 +1,55 @@
+# One deployment per Linux media host. All nodes in a cluster share a private
+# authenticated Redis instance and signing key. Use a distinct node IP per host.
+services:
+  media:
+    image: ${HIGHHX_LIVEKIT_IMAGE:?Supply pinned LiveKit server image}
+    network_mode: host
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    environment:
+      LIVEKIT_KEYS: "${HIGHHX_LIVEKIT_KEY:?Set key}: ${HIGHHX_LIVEKIT_SECRET:?Set signing secret}"
+      LIVEKIT_CONFIG: |
+        port: 7880
+        bind_addresses: ["${HIGHHX_SIGNAL_BIND:?Private address for signaling}"]
+        region: "${HIGHHX_NODE_REGION:?Set the node region}"
+        redis:
+          address: "${HIGHHX_REDIS_ADDRESS:?Private Redis address and port}"
+          password: "${HIGHHX_REDIS_PASSWORD:?Redis password}"
+        rtc:
+          node_ip: "${HIGHHX_MEDIA_IP:?Set routable media IP}"
+          tcp_port: 7881
+          port_range_start: 50000
+          port_range_end: 51000
+        room:
+          auto_create: true
+          empty_timeout: 120
+        logging:
+          level: warn
+  egress:
+    profiles: [egress]
+    image: ${HIGHHX_EGRESS_IMAGE:?Supply pinned LiveKit Egress image}
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      EGRESS_CONFIG_BODY: |
+        api_key: "${HIGHHX_LIVEKIT_KEY}"
+        api_secret: "${HIGHHX_LIVEKIT_SECRET}"
+        ws_url: "${HIGHHX_LIVEKIT_URL:?Public WSS cluster endpoint}"
+        redis:
+          address: "${HIGHHX_REDIS_ADDRESS}"
+          password: "${HIGHHX_REDIS_PASSWORD}"
+        logging:
+          level: warn
+    shm_size: 1gb
+  proxy:
+    profiles: [proxy]
+    image: ${HIGHHX_NGINX_IMAGE:?Supply pinned nginx image}
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      HIGHHX_SIGNAL_HOST: ${HIGHHX_SIGNAL_HOST:-}
+      HIGHHX_SIGNAL_PRIMARY: ${HIGHHX_SIGNAL_PRIMARY:-}
+      HIGHHX_SIGNAL_SECONDARY: ${HIGHHX_SIGNAL_SECONDARY:-}
+    volumes:
+      - ${HIGHHX_SIGNAL_TEMPLATE:-./meet-proxy.conf.template}:/etc/nginx/templates/default.conf.template:ro
+      - ${HIGHHX_SIGNAL_TLS:-./tls}:/etc/meet-tls:ro

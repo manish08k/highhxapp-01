@@ -1,0 +1,19 @@
+:root {color-scheme:light dark;font-family:system-ui,sans-serif}
+body {margin:0;background:Canvas;color:CanvasText}
+main {margin:2rem auto;padding:1rem;max-width:52rem}
+label {display:grid;gap:.35rem;margin:.5rem 0}
+input,textarea,select,button {font:inherit}
+textarea {width:100%;box-sizing:border-box;resize:vertical}
+button {cursor:pointer;padding:.35rem .6rem}
+.room-actions {display:flex;gap:.5rem;flex-wrap:wrap}
+details {border-block-end:1px solid GrayText;padding:.5rem 0}
+output {display:block;overflow-wrap:anywhere;margin:.5rem 0}
+[hidden] {display:none!important}
+
+[data-room-conversation] {padding:1rem;border:1px solid GrayText;border-radius:12px;margin-block:1rem;overflow-wrap:anywhere}
+[data-room-conversation] [data-feed] {max-height:32vh;overflow:auto}
+[data-room-conversation] article {padding:.7rem 0;border-bottom:1px solid GrayText}
+[data-room-conversation] article p {white-space:pre-wrap;user-select:text}
+[data-room-conversation] button {margin:.25rem}
+[data-room-conversation] [data-video] {display:flex;flex-wrap:wrap}
+[data-room-conversation] figure {margin:.25rem}

@@ -1,0 +1,22 @@
+{
+  "id": "COMPAREOBSIDIAN-005",
+  "targetName": "Obsidian",
+  "unit": "allocated_bytes",
+  "environment": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "workload": "Installed .app directory only. HIGHHX development build needs external Python.",
+  "method": "/usr/bin/du -sk on each bundle, multiplied by 1024",
+  "highhx": {
+    "version": "1.0.0",
+    "bundle": "com.highhx.app",
+    "values": [
+      11870208
+    ]
+  },
+  "target": {
+    "version": "1.14.4",
+    "bundle": "md.obsidian",
+    "values": [
+      553844736
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+port: 7880
+bind_addresses:
+  - 127.0.0.1
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 51000
+  use_external_ip: true
+room:
+  auto_create: true
+  empty_timeout: 120
+  departure_timeout: 20
+logging:
+  level: warn
+
+# Enable after registering the matching HTTPS collaboration origin.
+# Use the public API key ID here. Keep its secret in the service environment.
+# webhook:
+#   api_key: YOUR_LIVEKIT_KEY_ID
+#   urls:
+#     - https://YOUR_ROOM_HOST/livekit/events
